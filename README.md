@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MPOnline FAQ Chatbot
 
 Production-ready full-stack FAQ chatbot built with FastAPI, React (Vite), PostgreSQL, FAISS, OCR via Tesseract, and a grounded RAG pipeline. The chatbot answers only from uploaded MPOnline documents and escalates uncertain cases to experts.
@@ -79,3 +80,15 @@ uvicorn app.main:app --reload
 8. Return `"I don't know"` and escalate if confidence is low or context is missing.
 
 See [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for endpoint details.
+=======
+# MPOnline AI Chatbot BRD
+
+This repository contains the Business Requirements Document (BRD) 
+for an AI-powered chatbot system designed for MPOnline services.
+
+The chatbot uses RAG (Retrieval-Augmented Generation) to provide 
+accurate responses to user queries.
+
+## 📂 File
+- Chatbot_BRD.pdf
+>>>>>>> 04e06fdfd39c43d594dbae6ea86252db7379782e
