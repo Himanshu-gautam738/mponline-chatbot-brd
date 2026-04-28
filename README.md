@@ -1,94 +1,141 @@
-<<<<<<< HEAD
-# MPOnline FAQ Chatbot
+# MPOnline FAQ Chatbot 🤖
 
-Production-ready full-stack FAQ chatbot built with FastAPI, React (Vite), PostgreSQL, FAISS, OCR via Tesseract, and a grounded RAG pipeline. The chatbot answers only from uploaded MPOnline documents and escalates uncertain cases to experts.
+Production-ready full-stack FAQ chatbot built with FastAPI, React (Vite), PostgreSQL, FAISS, OCR via Tesseract, and a grounded RAG pipeline.
+The chatbot answers only from uploaded MPOnline documents and escalates uncertain cases to experts.
 
-## Features
+---
 
-- RAG-based FAQ answering with OpenAI or Gemini
-- PDF and image document upload with OCR
-- FAISS local vector search
-- PostgreSQL-backed auth, chat history, grievance, expert queue, feedback, and analytics
-- JWT authentication with `user`, `admin`, and `expert` roles
-- React frontend with chat, upload, dashboard, grievance, and expert workflows
-- Hindi and English response mode
+## 🚀 Features
 
-## Backend Setup
+* RAG-based FAQ answering with OpenAI or Gemini
+* PDF and image document upload with OCR
+* FAISS local vector search
+* PostgreSQL-backed authentication, chat history, grievance system, expert queue, feedback, and analytics
+* JWT authentication with `user`, `admin`, and `expert` roles
+* React frontend with chat, upload, dashboard, grievance, and expert workflows
+* Hindi and English response support
+
+---
+
+## 🧠 Project Documents
+
+* 📄 Chatbot_BRD.pdf
+
+---
+
+## ⚙️ Backend Setup
 
 1. Create PostgreSQL database:
 
-```sql
+```
 CREATE DATABASE faq_chatbot;
 ```
 
-2. Create and activate a virtual environment.
+2. Create and activate virtual environment
 
-3. Install Python dependencies:
+3. Install dependencies:
 
-```bash
+```
 pip install -r requirements.txt
 ```
 
-4. Copy `.env.example` to `.env` and update:
+4. Setup environment variables
+   Copy `.env.example` → `.env` and update:
 
-- `DATABASE_URL`
-- `SECRET_KEY`
-- `BOOTSTRAP_ADMIN_*`
-- `LLM_PROVIDER`
-- `OPENAI_API_KEY` or `GEMINI_API_KEY`
-- `TESSERACT_CMD` if required on Windows
+* DATABASE_URL
+* SECRET_KEY
+* BOOTSTRAP_ADMIN_*
+* LLM_PROVIDER
+* OPENAI_API_KEY or GEMINI_API_KEY
+* TESSERACT_CMD (Windows only)
 
-5. Install Tesseract OCR on your machine.
+5. Install Tesseract OCR
 
-6. Run the backend:
+6. Run backend:
 
-```bash
+```
 uvicorn app.main:app --reload
 ```
 
-## Frontend Setup
+---
 
-1. Change into the frontend directory.
-2. Install dependencies with `npm install`.
-3. Create `frontend/.env` with `VITE_API_BASE_URL=http://localhost:8000/api`.
-4. Start the app with `npm run dev`.
+## 💻 Frontend Setup
 
-## Default Workflow
+1. Go to frontend folder:
 
-1. Start the backend with `BOOTSTRAP_ADMIN_*` set in `.env`.
-2. Log in as the bootstrap admin and upload MPOnline documents from the Upload page.
-3. Register normal end users from the login screen and ask questions in Chat.
-4. Users can open the Grievance page to submit complaints and view all of their own grievance entries.
-5. If a user submits a grievance, it appears in the admin or expert Dashboard with a notification badge and status controls.
-6. Review expert escalations and analytics from the admin or expert UI.
+```
+cd frontend
+```
 
-## Chat Experience
+2. Install dependencies:
 
-- The chat page now supports multiple chat sessions like ChatGPT.
-- Use `New chat` to start a fresh conversation.
-- Previous chats remain visible in the sidebar and can be reopened anytime.
+```
+npm install
+```
 
-## RAG Flow
+3. Create `.env` file:
 
-1. Upload PDF or image documents.
-2. Extract text using native PDF parsing plus Tesseract OCR fallback.
-3. Clean and chunk text into overlapping searchable passages.
-4. Generate embeddings with OpenAI or Gemini.
-5. Store vectors locally in FAISS and metadata in JSON.
-6. Retrieve top relevant chunks for a question.
-7. Ask the LLM to answer only from retrieved context.
-8. Return `"I don't know"` and escalate if confidence is low or context is missing.
+```
+VITE_API_BASE_URL=http://localhost:8000/api
+```
 
-See [API_DOCUMENTATION.md](API_DOCUMENTATION.md) for endpoint details.
-=======
-# MPOnline AI Chatbot BRD
+4. Run frontend:
 
-This repository contains the Business Requirements Document (BRD) 
-for an AI-powered chatbot system designed for MPOnline services.
+```
+npm run dev
+```
 
-The chatbot uses RAG (Retrieval-Augmented Generation) to provide 
-accurate responses to user queries.
+---
 
-## 📂 File
-- Chatbot_BRD.pdf
->>>>>>> 04e06fdfd39c43d594dbae6ea86252db7379782e
+## 🔄 System Workflow
+
+1. Start backend with admin credentials in `.env`
+2. Login as admin and upload documents
+3. Users can register and ask questions
+4. Users can submit grievances
+5. Admin/Expert can manage queries and escalations
+6. View analytics in dashboard
+
+---
+
+## 💬 Chat Experience
+
+* Multiple chat sessions (like ChatGPT)
+* Start new chats anytime
+* Previous chats saved in sidebar
+
+---
+
+## 🔍 RAG Pipeline
+
+1. Upload PDF/Image documents
+2. Extract text (PDF + OCR via Tesseract)
+3. Clean and chunk text
+4. Generate embeddings (OpenAI / Gemini)
+5. Store in FAISS
+6. Retrieve relevant chunks
+7. Generate answer from context
+8. If low confidence → "I don't know" + escalation
+
+---
+
+## 📘 API Documentation
+
+See `API_DOCUMENTATION.md` for endpoint details.
+
+---
+
+## 🛠️ Tech Stack
+
+* Backend: FastAPI
+* Frontend: React (Vite)
+* Database: PostgreSQL
+* Vector DB: FAISS
+* AI Models: OpenAI / Gemini
+* OCR: Tesseract
+
+---
+
+## 👨‍💻 Author
+
+Himanshu Gautam
